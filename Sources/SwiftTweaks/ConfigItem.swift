@@ -112,10 +112,10 @@ public final class ConfigItem<Output: TweakOutputType, ConfigInput: Sendable>: C
         let mutable = MutableProperty(compute())
 
         observeTask = Task.observe(
-            of: compute,
             emitInitial: true,
             removeDuplicates: true,
-            bindTo: mutable
+            bindTo: mutable,
+            expression: compute
         ) { [weak mutable] new in
             mutable?.value = new
         }
