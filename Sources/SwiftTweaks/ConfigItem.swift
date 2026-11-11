@@ -96,7 +96,7 @@ public final class ConfigItem<Output: TweakOutputType, ConfigInput: Sendable>: C
         let config = self.config
         let defaultValue = self.defaultValue
 
-        let compute: @MainActor () -> ConfigItemDynamicResolution<Output> = {
+        let compute: @MainActor @Sendable () -> ConfigItemDynamicResolution<Output> = {
             let tweakState: TweakState<Output> = tweak?.internalProperty.value
                 ?? TweakState(value: defaultValue, enabled: false)
             let configInput = configProperty.value

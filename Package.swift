@@ -14,7 +14,7 @@ let package = Package(
         .library(name: "SwiftTweaks", targets: ["SwiftTweaks"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/jmfieldman/SwiftAsyncEx.git", from: "1.5.0"),
+        .package(url: "https://github.com/jmfieldman/SwiftAsyncEx.git", from: "1.6.1"),
     ],
     targets: [
         .target(
